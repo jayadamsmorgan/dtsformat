@@ -1,0 +1,9 @@
+/ {
+node {
+compatible="vendor,node"; // preserve trailing
+reg=<0x0 0x1000>; /* keep trailing block */
+value=
+// section comment
+<1>, <2>; // end of property
+};
+};

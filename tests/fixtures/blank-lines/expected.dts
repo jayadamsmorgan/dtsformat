@@ -1,0 +1,16 @@
+#include "soc.dtsi"
+
+/ {
+    model = "blank-lines";
+
+    chosen {
+        stdout-path = &uart0;
+    };
+
+    /* keep a visual break */
+
+    memory@0 {
+        reg = <0x0 0x1000>;
+    };
+
+};

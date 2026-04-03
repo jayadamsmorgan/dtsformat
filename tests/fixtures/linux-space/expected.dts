@@ -1,0 +1,102 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    model = "Complex Linux DTS";
+    compatible = "vendor,board", "vendor,soc";
+    #address-cells = <2>;
+    #size-cells = <2>;
+
+    memory@80000000 {
+        device_type = "memory";
+        reg = <0x00000000 0x80000000 0x0 0x20000000>;
+    };
+
+    aliases {
+        serial0 = &uart0;
+        spi0 = &spi0;
+    };
+    chosen {
+        stdout-path = &uart0;
+        zephyr,sram = &sram0;
+    };
+
+    soc {
+        gpio0: gpio@48000000 {
+            compatible = "vendor,gpio";
+            reg = <0x0 0x48000000 0x0 0x1000>;
+            gpio-controller;
+            #gpio-cells = <2>;
+            interrupts = <0 23 4>, <0 24 4>, <0 25 4>, <0 26 4>;
+        };
+        uart0: serial@49000000 {
+            compatible = "vendor,uart";
+            reg = <0x0 0x49000000 0x0 0x1000>;
+            current-speed = <115200>;
+            pinctrl-0 = <&uart0_default>;
+            pinctrl-names = "default";
+            status = "okay";
+        };
+        spi0: spi@4a000000 {
+            compatible = "vendor,spi";
+            reg = <0x0 0x4a000000 0x0 0x1000>;
+            #address-cells = <1>;
+            #size-cells = <0>;
+            cs-gpios = <&gpio0 10 0>, <&gpio0 11 0>, <&gpio0 12 0>,
+                <&gpio0 13 0>;
+            flash@0 {
+                compatible = "jedec,spi-nor";
+                reg = <0>;
+                spi-max-frequency = <24000000>;
+                partitions {
+                    compatible = "fixed-partitions";
+                    #address-cells = <1>;
+                    #size-cells = <1>;
+                    partition@0 {
+                        label = "boot";
+                        reg = <0x00000000 0x00100000>;
+                        read-only;
+                    };
+                    partition@100000 {
+                        label = "storage";
+                        reg = <0x00100000 0x00700000>;
+                    };
+                };
+            };
+        };
+    };
+
+    /* keep this comment attached */
+    reserved-memory {
+        #address-cells = <2>;
+        #size-cells = <2>;
+        ranges;
+        dma_pool: dma@90000000 {
+            reg = <0x0 0x90000000 0x0 0x01000000>;
+            no-map;
+            alignment = <0x0 0x1000>;
+            alloc-ranges = <0x0 0x90000000 0x0 0x01000000>;
+        };
+    };
+
+    keymap {
+        compatible = "gpio-keys";
+        button-a {
+            label = "A";
+            linux,code = <0x1e>;
+            gpios = <&gpio0 1 0>;
+            debounce-interval = <10>;
+        };
+        button-b {
+            label = "B";
+            linux,code = <0x30>;
+            gpios = <&gpio0 2 0>;
+            debounce-interval = <10>;
+        };
+        macro-sequence =
+            <0x01 0x02 0x03 0x04 0x05 0x06 0x07 0x08 0x09 0x0a 0x0b
+            0x0c 0x0d 0x0e 0x0f 0x10 0x11 0x12>;
+        serial-number =
+            [01 23 45 67 89 ab cd ef 10 32 54 76 98 ba dc fe];
+    };
+};

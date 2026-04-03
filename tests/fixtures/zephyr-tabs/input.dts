@@ -1,0 +1,32 @@
+/dts-v1/;
+
+/ {
+chosen{zephyr,console=&uart0;zephyr,shell-uart=&uart0;zephyr,flash=&flash0;};
+aliases{led0=&green_led;sw0=&user_button;};
+
+leds {
+compatible = "gpio-leds";
+green_led: led_0{gpios=<&gpio0 13 (1|2)>;label="green";};
+blue_led: led_1 { gpios = <&gpio0 14 (1|2)>; label = "blue"; };
+};
+
+buttons{
+compatible="gpio-keys";
+user_button: button_0{gpios=<&gpio0 11 (1|4)>;label="User Button";zephyr,code=<0x100>;};
+};
+
+&pinctrl{
+uart0_default: uart0_default{
+group1{psels=<0x11 0x22 0x33 0x44 0x55 0x66 0x77>;bias-pull-up;};
+group2{psels=<0x88 0x99 0xaa 0xbb 0xcc 0xdd 0xee>;drive-open-drain;};
+};
+};
+
+&uart0{current-speed=<115200>;status="okay";hw-flow-control;};
+
+zephyr,user{
+io-channels=<&adc 0>,<&adc 1>,<&adc 2>,<&adc 3>;
+buffer=[de ad be ef 00 11 22 33 44 55 66 77 88 99 aa bb];
+names="alpha","beta","gamma","delta";
+};
+};

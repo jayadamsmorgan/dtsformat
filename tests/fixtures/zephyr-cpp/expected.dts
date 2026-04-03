@@ -1,0 +1,21 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include "board-pinctrl.dtsi"
+
+/dts-v1/;
+
+#ifdef CONFIG_BOARD_REV_A
+/include/ "board-rev-a.dtsi"
+#endif
+
+/ {
+    chosen {
+        zephyr,console = &uart0;
+    };
+    leds {
+        compatible = "gpio-leds";
+        led0: led_0 {
+            gpios = <&gpio0 13 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+            label = "green";
+        };
+    };
+};

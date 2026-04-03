@@ -1,0 +1,6 @@
+/dts-v1/;
+/include/ "soc-base.dtsi" /include/ "board-common.dtsi"
+
+/ {
+chosen{stdout-path=&uart0;};
+};
